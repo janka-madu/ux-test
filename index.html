@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <title>Presmerovanie do UX testu</title>
   <script>
-    const odkazy = [
-      "https://study.uxtweak.com/cardsort/VLFloFRtAivt9E1tZYqO8",
-      "https://study.uxtweak.com/cardsort/WUXy89mKz5elrrkR3auLJ"
-    ];
-    window.location.replace(odkazy[Math.floor(Math.random() * odkazy.length)]);
+    const odkazA = "https://study.uxtweak.com/cardsort/VLFloFRtAivt9E1tZYqO8";
+    const odkazB = "https://study.uxtweak.com/cardsort/WUXy89mKz5elrrkR3auLJ";
+
+    // Ak už respondent odkaz otvoril skôr, vráti ho do rovnakého variantu
+    let ciel = localStorage.getItem("uxtweak_variant");
+
+    if (!ciel) {
+      // Rozdelenie podľa párnej / nepárnej milisekundy príchodu (50/50)
+      const parna = Date.now() % 2 === 0;
+      ciel = parna ? odkazA : odkazB;
+      localStorage.setItem("uxtweak_variant", ciel);
+    }
+
+    window.location.replace(ciel);
   </script>
 </head>
 <body>Presmerovávam do UX testu...</body>
